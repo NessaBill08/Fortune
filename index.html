@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fortune Teller</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #c7d2fe, #e9d5ff);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      width: 300px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    h1 {
+      margin-top: 0;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 16px;
+      border: none;
+      border-radius: 10px;
+      background-color: #6366f1;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #4f46e5;
+    }
+    .fortune {
+      margin-top: 16px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🔮 Fortune Teller</h1>
+    <p>Click the button to reveal your fortune</p>
+    <div id="fortune" class="fortune"></div>
+    <button onclick="tellFortune()">Tell My Fortune</button>
+  </div>
+
+  <script>
+    const fortunes = [
+      "A small surprise will make your day brighter.",
+      "Something you’ve been waiting for is closer than you think.",
+      "Trust your instincts — they’re sharper than usual.",
+      "A conversation soon will change your perspective.",
+      "Good luck follows you when you least expect it.",
+      "Take a chance — it will pay off in a quiet way.",
+      "Rest is just as productive as action right now.",
+      "You’ll laugh at something today you didn’t expect to."
+    ];
+
+    function tellFortune() {
+      const random = fortunes[Math.floor(Math.random() * fortunes.length)];
+      document.getElementById("fortune").textContent = random;
+    }
+  </script>
+</body>
+</html>
